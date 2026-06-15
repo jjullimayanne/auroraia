@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora</title>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/metro-tiles.css">
+    <link rel="stylesheet" href="css/voice-status.css">
+    <link rel="stylesheet" href="css/responsive-10in.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-left">
+            <div class="clock" id="clock">00:00</div>
+            <div class="date" id="date">Segunda-feira</div>
+        </div>
+        <div class="header-right">
+            <span class="connection-pill" id="connectionStatus" data-state="offline">Conectando...</span>
+        </div>
+    </header>
+
+    <main class="dashboard">
+
+        <section class="tile tile-aurora blue large" id="auroraTile" data-voice-state="ready">
+            <div class="live-container">
+                <div class="slide active">
+                    <div class="voice-ring"></div>
+                    <i class="fa-solid fa-circle-nodes giant-icon"></i>
+                    <span class="tile-title">Aurora</span>
+                </div>
+                <div class="slide">
+                    <h2 id="assistantStatusLabel">Pronta</h2>
+                    <p id="assistantStatus">Clique para ativar</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tile tile-whatsapp green">
+            <div class="live-container">
+                <div class="slide active">
+                    <i class="fa-brands fa-whatsapp giant-icon"></i>
+                    <span class="tile-title">WhatsApp</span>
+                </div>
+                <div class="slide">
+                    <h2>—</h2>
+                    <p>Em breve</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tile tile-weather cyan">
+            <div class="live-container">
+                <div class="slide active">
+                    <i class="fa-solid fa-cloud-sun giant-icon"></i>
+                    <span class="tile-title">Clima</span>
+                </div>
+                <div class="slide">
+                    <h2 id="weatherTemp">—</h2>
+                    <p id="weatherDesc">Fase 1</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tile tile-news orange wide">
+            <div class="live-container">
+                <div class="slide active">
+                    <i class="fa-solid fa-newspaper giant-icon"></i>
+                    <span class="tile-title">Notícias</span>
+                </div>
+                <div class="slide">
+                    <h3 id="newsHeadline">Tech news</h3>
+                    <p>Em breve</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tile tile-calendar purple large">
+            <div class="live-container">
+                <div class="slide active">
+                    <i class="fa-solid fa-calendar giant-icon"></i>
+                    <span class="tile-title">Agenda</span>
+                </div>
+                <div class="slide">
+                    <h3 id="nextEvent">Sem eventos</h3>
+                    <p>Google Calendar — Fase 3</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tile tile-tasks red large">
+            <i class="fa-solid fa-list-check giant-icon"></i>
+            <span class="tile-title">Tarefas</span>
+            <ul id="taskList" class="task-list"></ul>
+        </section>
+
+    </main>
+
+    <footer class="ticker">
+        <span class="ticker-label">Aurora</span>
+        <span class="ticker-text" id="tickerText">Assistente pessoal — carregando engines...</span>
+    </footer>
+
+    <script>
+        window.AURORA_CONFIG = {
+            apiBase: "http://localhost:3000/api/v1",
+            wsUrl: "ws://localhost:3000/ws",
+        };
+    </script>
+    <script type="module" src="js/app.js"></script>
+
+</body>
+
+</html>

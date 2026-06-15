@@ -1,0 +1,87 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #111;
+  --text: #fff;
+  --header-height: 90px;
+  --ticker-height: 40px;
+  --gap: 12px;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  height: 100vh;
+}
+
+.header {
+  height: var(--header-height);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.clock {
+  font-size: 42px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.date {
+  font-size: 20px;
+  opacity: 0.8;
+  text-transform: capitalize;
+}
+
+.connection-pill {
+  font-size: 14px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.connection-pill[data-state="online"] {
+  background: rgba(0, 163, 0, 0.35);
+}
+
+.connection-pill[data-state="offline"] {
+  background: rgba(209, 52, 56, 0.35);
+}
+
+.ticker {
+  height: var(--ticker-height);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 14px;
+}
+
+.ticker-label {
+  font-weight: 600;
+  color: #00a4ef;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ticker-text {
+  opacity: 0.85;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

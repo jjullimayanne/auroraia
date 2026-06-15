@@ -1,0 +1,21 @@
+{
+  "name": "aurora-backend",
+  "version": "1.0.0",
+  "description": "Backend da assistente Aurora",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrate": "node src/db/migrate.js",
+    "setup:piper": "bash scripts/setup-piper.sh",
+    "setup:ollama": "bash scripts/setup-ollama.sh"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "ws": "^8.18.2"
+  }
+}
